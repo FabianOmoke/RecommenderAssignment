@@ -15,4 +15,17 @@ python .\job2.py .\counts.txt > .\chi2_raw.txt
 Run Job 3 (generate final output):
 python .\job3.py .\chi2_raw.txt 75 > .\output.txt
 
+--- HADOOP CLUSTER EXECUTION ---
+# 1. Run Job 1 (Generates counts.txt)
+python job1.py --stopwords stopwords.txt hdfs:///dic_shared/amazon-reviews/full/reviewscombined.json > counts.txt
+
+# 2. Extract globals (Creates globals.json locally)
+python extract_globals.py counts.txt
+
+# 3. Run Job 2 (Generates chi2_raw.txt)
+python job2_mr.py counts.txt > chi2_raw.txt
+
+# 4. Run Job 3 (Generates final output.txt)
+python job3_mr.py chi2_raw.txt > output.txt
+
 

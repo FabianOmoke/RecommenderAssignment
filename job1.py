@@ -30,7 +30,7 @@ class job1(MRJob):
             # Reviews containing term T(w).
             yield f"T_{w}", 1
             # Reviews in category containing term P(c,w).
-            yield f"P_{cat}_{w}", 1
+            yield f"P|{cat}|{w}", 1
 
     def combiner(self, key, counts):
         yield key, sum(counts)
