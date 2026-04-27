@@ -1,0 +1,18 @@
+# This scripts shows how to run the entire pipeline
+
+
+Navigate to the project directory:
+
+Activate the virtual environment:
+.\.venv\Scripts\Activate.ps1
+
+Run Job 1 (generate counts):
+python .\job1.py --stopwords .\stopwords.txt .\reviews_devset.json > .\counts.txt
+
+Run Job 2 (generate Chi2):
+python .\job2.py .\counts.txt > .\chi2_raw.txt
+
+Run Job 3 (generate final output):
+python .\job3.py .\chi2_raw.txt 75 > .\output.txt
+
+
